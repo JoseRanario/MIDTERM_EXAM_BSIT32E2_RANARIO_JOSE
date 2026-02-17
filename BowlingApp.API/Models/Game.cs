@@ -6,8 +6,7 @@ namespace BowlingApp.API.Models
     public class Game
     {
         public int Id { get; set; }
-        public DateTime DatePlayed { get; set; } = DateTime.Now;
-        public ICollection<Player> Players { get; set; } = new List<Player>();
-        public bool IsFinished { get; set; }
+        public bool IsFinished { get; set; } = false;
+        public List<Player> Players { get; set; } = new();
     }
 }

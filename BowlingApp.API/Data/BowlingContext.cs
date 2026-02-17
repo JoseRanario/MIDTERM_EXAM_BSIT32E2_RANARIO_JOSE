@@ -1,12 +1,11 @@
-using BowlingApp.API.Models;
 using Microsoft.EntityFrameworkCore;
+using BowlingApp.API.Models;
 
 namespace BowlingApp.API.Data
 {
-    public class BowlingContext : DbContext
+    public class AppDbContext : DbContext
     {
-        public BowlingContext(DbContextOptions<BowlingContext> options)
-            : base(options) { }
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
         public DbSet<Game> Games { get; set; }
         public DbSet<Player> Players { get; set; }

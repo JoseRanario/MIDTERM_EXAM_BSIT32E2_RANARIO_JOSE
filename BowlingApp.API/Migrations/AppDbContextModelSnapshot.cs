@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BowlingApp.API.Migrations
 {
-    [DbContext(typeof(BowlingContext))]
-    partial class BowlingContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(AppDbContext))]
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -54,9 +54,6 @@ namespace BowlingApp.API.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("DatePlayed")
-                        .HasColumnType("TEXT");
-
                     b.Property<bool>("IsFinished")
                         .HasColumnType("INTEGER");
 
@@ -87,20 +84,24 @@ namespace BowlingApp.API.Migrations
 
             modelBuilder.Entity("BowlingApp.API.Models.Frame", b =>
                 {
-                    b.HasOne("BowlingApp.API.Models.Player", null)
+                    b.HasOne("BowlingApp.API.Models.Player", "Player")
                         .WithMany("Frames")
                         .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Player");
                 });
 
             modelBuilder.Entity("BowlingApp.API.Models.Player", b =>
                 {
-                    b.HasOne("BowlingApp.API.Models.Game", null)
+                    b.HasOne("BowlingApp.API.Models.Game", "Game")
                         .WithMany("Players")
                         .HasForeignKey("GameId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
                 });
 
             modelBuilder.Entity("BowlingApp.API.Models.Game", b =>
